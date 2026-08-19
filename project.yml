@@ -1,0 +1,88 @@
+name: Randomizer
+options:
+  bundleIdPrefix: com.elliotreich
+  xcodeVersion: "15.0"
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+  transitivelyLinkDependencies: true
+settings:
+  base:
+    SWIFT_VERSION: 5.0
+    SWIFT_EMIT_LOC_STRINGS: YES
+    MACOSX_DEPLOYMENT_TARGET: 14.0
+    ENABLE_HARDENED_RUNTIME: YES
+targets:
+  Randomizer:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: Randomizer
+        excludes: ["Info.plist", "Randomizer.entitlements"]
+      - path: Shared
+    settings:
+      base:
+        INFOPLIST_FILE: Randomizer/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.elliotreich.randomizer
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_EMIT_LOC_STRINGS: YES
+        COMBINE_HIDPI_IMAGES: YES
+        LSUIElement: YES
+    entitlements:
+      path: Randomizer/Randomizer.entitlements
+      properties: {}
+    dependencies:
+      - target: RandomizerWidgetExtension
+  RandomizerWidgetExtension:
+    type: app-extension
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: RandomizerWidget
+        excludes: ["Info.plist", "RandomizerWidget.entitlements"]
+      - path: Shared
+    settings:
+      base:
+        INFOPLIST_FILE: RandomizerWidget/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.elliotreich.randomizer.widget
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+    entitlements:
+      path: RandomizerWidget/RandomizerWidget.entitlements
+      properties: {}
+  RandomizerTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources: [RandomizerTests]
+    dependencies:
+      - target: Randomizer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.elliotreich.randomizer.tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_EMIT_LOC_STRINGS: NO
+
+
+schemes:
+  Randomizer:
+    build:
+      targets:
+        Randomizer: all
+        RandomizerWidgetExtension: all
+        RandomizerTests: [test]
+    test:
+      targets:
+        - RandomizerTests
+    run:
+      config: Debug
+    archive:
+      config: Release

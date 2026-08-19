@@ -1,0 +1,64 @@
+# Xcode
+DerivedData/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+build/
+Build/
+xcuserdata/
+*.moved-aside
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.xcuserstate
+!default.pbxuser
+!default.perspectivev3
+!default.perspective
+
+# Swift Package Manager
+.swiftpm/
+Package.resolved
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+
+# App builds
+Randomizer.app/
+*.app
+*.dmg
+*.pkg
+*.zip
+release/
+
+# Logs
+*.log
+
+# Env
+.env
+.env.local
+
+# Node (for docs generation if any)
+node_modules/
+
+# Temporary
+/tmp/

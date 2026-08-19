@@ -1,0 +1,659 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1E15FFE03BBA46F16075CB88 /* RandomizerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CD9028834A0181C35846D5E /* RandomizerStore.swift */; };
+		23AB6250E58118E5E683F788 /* RandomizerWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8E8169217581046DDA24264 /* RandomizerWidget.swift */; };
+		2BD5E16F744DAF38BA5E59E3 /* RandomizerWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4040136BBE618F2D630331BC /* RandomizerWidgetBundle.swift */; };
+		40A19AAA4ADEACBD88CE5FCE /* RandomizerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3AF164C7EE7B9F3D3B2949E /* RandomizerTests.swift */; };
+		4C4ECA365C92BFED63682F90 /* RandomizerWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5B1ACC49239550833928DF47 /* RandomizerWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		4DB685C47B104761764CA9DA /* ModePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70757D8B6F7F9E605F64C467 /* ModePicker.swift */; };
+		5215A291E6E37E7C4AE3F9FF /* RandomizerMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE0D57A453E66601E502BEC3 /* RandomizerMode.swift */; };
+		561A81B093B362BEBF3BD7AB /* ListPreset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83F3C30BA3F2C5560310FA68 /* ListPreset.swift */; };
+		65B0174993A79BCAD1F857B5 /* WheelModeControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DCD8569EF08B503BDBCCFA2 /* WheelModeControls.swift */; };
+		6E2D57A8C8360DAC1B11FF3D /* DiceModeControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDCBA5CC0325EE9CD6CE06B6 /* DiceModeControls.swift */; };
+		813B99D12B5385E5E01D0929 /* HistoryEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0507E0D405590D3310C4BA62 /* HistoryEntry.swift */; };
+		835F90E5AFEC3220E001559F /* ResultCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B83BD0C7DFE4C607A1FDBB1E /* ResultCard.swift */; };
+		849BFF8D14E504EA63F50905 /* NumberModeControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35CD7048A434BF337EB58D30 /* NumberModeControls.swift */; };
+		9D80D1419428E9D4348DC3A9 /* HistoryEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0507E0D405590D3310C4BA62 /* HistoryEntry.swift */; };
+		9E735F7D5EBF5CE10952E797 /* CoinModeControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0878B025D18A4D65093A6AD1 /* CoinModeControls.swift */; };
+		A4C9369399ACBEE3BD0EEDD2 /* ListModeControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A565A5D7C7E10EA48BC9DAD /* ListModeControls.swift */; };
+		B30C1E2436167B2E53C29059 /* PopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96A4053555D429B9237C1307 /* PopoverView.swift */; };
+		B50BA48C5D68E6E10D6F05D4 /* SharedConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B09599A6DCD2E7AACD1FBC8 /* SharedConstants.swift */; };
+		B67022CD133AFFF17E06AA14 /* RandomizeIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F777E16FBD31673DF966BB6 /* RandomizeIntent.swift */; };
+		C31D9E23B0490D48424414FB /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7447796D625B7C30D8B2AE96 /* SettingsView.swift */; };
+		C3330D1D37D8F2161F97FD93 /* WheelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A113D415F78F1EDFC227E635 /* WheelView.swift */; };
+		C6375ED7D5CEB59F3C46388C /* ListPreset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83F3C30BA3F2C5560310FA68 /* ListPreset.swift */; };
+		CE644EA16D53BE7AF1912154 /* SharedConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B09599A6DCD2E7AACD1FBC8 /* SharedConstants.swift */; };
+		D0014520EE6D5BD88E82D2F4 /* RandomizerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9995A8F1C8433CAF8A899779 /* RandomizerApp.swift */; };
+		DE881D872DEC8DC7089E6FA7 /* RandomizerMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE0D57A453E66601E502BEC3 /* RandomizerMode.swift */; };
+		E5E7567953E08C5421B1F37C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CCD7F2D597D2796CDC9DC26C /* Assets.xcassets */; };
+		EBE74950FB8230468A5892EF /* RandomizerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CD9028834A0181C35846D5E /* RandomizerStore.swift */; };
+		FCCA04AAC48A8894EE9C58EF /* Contents.json in Resources */ = {isa = PBXBuildFile; fileRef = C6EB43FECDCDDD03F053FA08 /* Contents.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AF90F9B709E4163B340F8E85 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 308EE9E1362BB605E5EFD9B9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3BBF056EBF05906DE0BDF358;
+			remoteInfo = RandomizerWidgetExtension;
+		};
+		CA8F44CB1A6CA8FABB7C214D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 308EE9E1362BB605E5EFD9B9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 05FE27A97B73C0CDC904C7C9;
+			remoteInfo = Randomizer;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		DF390D64FA193E3D69F95C83 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				4C4ECA365C92BFED63682F90 /* RandomizerWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0507E0D405590D3310C4BA62 /* HistoryEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryEntry.swift; sourceTree = "<group>"; };
+		0878B025D18A4D65093A6AD1 /* CoinModeControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoinModeControls.swift; sourceTree = "<group>"; };
+		0CD9028834A0181C35846D5E /* RandomizerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RandomizerStore.swift; sourceTree = "<group>"; };
+		1A565A5D7C7E10EA48BC9DAD /* ListModeControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListModeControls.swift; sourceTree = "<group>"; };
+		240E74C5313713023FED10DC /* Randomizer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Randomizer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		35CD7048A434BF337EB58D30 /* NumberModeControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberModeControls.swift; sourceTree = "<group>"; };
+		4040136BBE618F2D630331BC /* RandomizerWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RandomizerWidgetBundle.swift; sourceTree = "<group>"; };
+		4DCD8569EF08B503BDBCCFA2 /* WheelModeControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelModeControls.swift; sourceTree = "<group>"; };
+		4F496CF05946DDCE59E536CB /* RandomizerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RandomizerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5B1ACC49239550833928DF47 /* RandomizerWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RandomizerWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F777E16FBD31673DF966BB6 /* RandomizeIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RandomizeIntent.swift; sourceTree = "<group>"; };
+		70757D8B6F7F9E605F64C467 /* ModePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModePicker.swift; sourceTree = "<group>"; };
+		7447796D625B7C30D8B2AE96 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		83F3C30BA3F2C5560310FA68 /* ListPreset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListPreset.swift; sourceTree = "<group>"; };
+		96A4053555D429B9237C1307 /* PopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverView.swift; sourceTree = "<group>"; };
+		9995A8F1C8433CAF8A899779 /* RandomizerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RandomizerApp.swift; sourceTree = "<group>"; };
+		9B09599A6DCD2E7AACD1FBC8 /* SharedConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedConstants.swift; sourceTree = "<group>"; };
+		A113D415F78F1EDFC227E635 /* WheelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelView.swift; sourceTree = "<group>"; };
+		AE0D57A453E66601E502BEC3 /* RandomizerMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RandomizerMode.swift; sourceTree = "<group>"; };
+		B83BD0C7DFE4C607A1FDBB1E /* ResultCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultCard.swift; sourceTree = "<group>"; };
+		C6EB43FECDCDDD03F053FA08 /* Contents.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Contents.json; sourceTree = "<group>"; };
+		CCD7F2D597D2796CDC9DC26C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D8E8169217581046DDA24264 /* RandomizerWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RandomizerWidget.swift; sourceTree = "<group>"; };
+		EDCBA5CC0325EE9CD6CE06B6 /* DiceModeControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiceModeControls.swift; sourceTree = "<group>"; };
+		F3AF164C7EE7B9F3D3B2949E /* RandomizerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RandomizerTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		12F304C28FB002329D602E95 /* RandomizerWidget */ = {
+			isa = PBXGroup;
+			children = (
+				5F777E16FBD31673DF966BB6 /* RandomizeIntent.swift */,
+				D8E8169217581046DDA24264 /* RandomizerWidget.swift */,
+				4040136BBE618F2D630331BC /* RandomizerWidgetBundle.swift */,
+			);
+			path = RandomizerWidget;
+			sourceTree = "<group>";
+		};
+		17328074DDDC4C76C48A11B8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				240E74C5313713023FED10DC /* Randomizer.app */,
+				4F496CF05946DDCE59E536CB /* RandomizerTests.xctest */,
+				5B1ACC49239550833928DF47 /* RandomizerWidgetExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2924605BF2F98D132446FCDA /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				0507E0D405590D3310C4BA62 /* HistoryEntry.swift */,
+				83F3C30BA3F2C5560310FA68 /* ListPreset.swift */,
+				AE0D57A453E66601E502BEC3 /* RandomizerMode.swift */,
+				0CD9028834A0181C35846D5E /* RandomizerStore.swift */,
+				9B09599A6DCD2E7AACD1FBC8 /* SharedConstants.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		44968767715AACC54D3DDEEF = {
+			isa = PBXGroup;
+			children = (
+				DB53B3AE5B48AFD1CA9A9AB5 /* Randomizer */,
+				A523D66A689D3D292DA1CF40 /* RandomizerTests */,
+				12F304C28FB002329D602E95 /* RandomizerWidget */,
+				2924605BF2F98D132446FCDA /* Shared */,
+				17328074DDDC4C76C48A11B8 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9D98534D5C8598BAC5C76EDC /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				0878B025D18A4D65093A6AD1 /* CoinModeControls.swift */,
+				EDCBA5CC0325EE9CD6CE06B6 /* DiceModeControls.swift */,
+				1A565A5D7C7E10EA48BC9DAD /* ListModeControls.swift */,
+				35CD7048A434BF337EB58D30 /* NumberModeControls.swift */,
+				96A4053555D429B9237C1307 /* PopoverView.swift */,
+				B83BD0C7DFE4C607A1FDBB1E /* ResultCard.swift */,
+				7447796D625B7C30D8B2AE96 /* SettingsView.swift */,
+				4DCD8569EF08B503BDBCCFA2 /* WheelModeControls.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A523D66A689D3D292DA1CF40 /* RandomizerTests */ = {
+			isa = PBXGroup;
+			children = (
+				F3AF164C7EE7B9F3D3B2949E /* RandomizerTests.swift */,
+			);
+			path = RandomizerTests;
+			sourceTree = "<group>";
+		};
+		DB53B3AE5B48AFD1CA9A9AB5 /* Randomizer */ = {
+			isa = PBXGroup;
+			children = (
+				9995A8F1C8433CAF8A899779 /* RandomizerApp.swift */,
+				E7ACA925D08F7FFAFFCDC3A8 /* Components */,
+				F9696A41BB83E60509390E70 /* Resources */,
+				9D98534D5C8598BAC5C76EDC /* Views */,
+			);
+			path = Randomizer;
+			sourceTree = "<group>";
+		};
+		E7ACA925D08F7FFAFFCDC3A8 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				70757D8B6F7F9E605F64C467 /* ModePicker.swift */,
+				A113D415F78F1EDFC227E635 /* WheelView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		F9696A41BB83E60509390E70 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				CCD7F2D597D2796CDC9DC26C /* Assets.xcassets */,
+				C6EB43FECDCDDD03F053FA08 /* Contents.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		05FE27A97B73C0CDC904C7C9 /* Randomizer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B3573BE5157E3177B1BBF8E5 /* Build configuration list for PBXNativeTarget "Randomizer" */;
+			buildPhases = (
+				2EE62CA51FC878ECCFD61A54 /* Sources */,
+				EAFBD0E4896D858FB80B378C /* Resources */,
+				DF390D64FA193E3D69F95C83 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DCD8B48CF4FB4181788F01F8 /* PBXTargetDependency */,
+			);
+			name = Randomizer;
+			packageProductDependencies = (
+			);
+			productName = Randomizer;
+			productReference = 240E74C5313713023FED10DC /* Randomizer.app */;
+			productType = "com.apple.product-type.application";
+		};
+		3BBF056EBF05906DE0BDF358 /* RandomizerWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D4F8FE7F0A2AED97116CAE98 /* Build configuration list for PBXNativeTarget "RandomizerWidgetExtension" */;
+			buildPhases = (
+				C02A91D21AA15BC463636BB3 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RandomizerWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = RandomizerWidgetExtension;
+			productReference = 5B1ACC49239550833928DF47 /* RandomizerWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		3C6DCCF878E746D3C9E795E2 /* RandomizerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F55F7807D0706737728C4483 /* Build configuration list for PBXNativeTarget "RandomizerTests" */;
+			buildPhases = (
+				DC1CC4D133AE7F8B7F9921E2 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B5FC5D76AA5D55F6DF1C7AD9 /* PBXTargetDependency */,
+			);
+			name = RandomizerTests;
+			packageProductDependencies = (
+			);
+			productName = RandomizerTests;
+			productReference = 4F496CF05946DDCE59E536CB /* RandomizerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		308EE9E1362BB605E5EFD9B9 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					05FE27A97B73C0CDC904C7C9 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					3BBF056EBF05906DE0BDF358 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 4630C6925484FFBF1F086107 /* Build configuration list for PBXProject "Randomizer" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 44968767715AACC54D3DDEEF;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 17328074DDDC4C76C48A11B8 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				05FE27A97B73C0CDC904C7C9 /* Randomizer */,
+				3BBF056EBF05906DE0BDF358 /* RandomizerWidgetExtension */,
+				3C6DCCF878E746D3C9E795E2 /* RandomizerTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		EAFBD0E4896D858FB80B378C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E5E7567953E08C5421B1F37C /* Assets.xcassets in Resources */,
+				FCCA04AAC48A8894EE9C58EF /* Contents.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2EE62CA51FC878ECCFD61A54 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9E735F7D5EBF5CE10952E797 /* CoinModeControls.swift in Sources */,
+				6E2D57A8C8360DAC1B11FF3D /* DiceModeControls.swift in Sources */,
+				813B99D12B5385E5E01D0929 /* HistoryEntry.swift in Sources */,
+				A4C9369399ACBEE3BD0EEDD2 /* ListModeControls.swift in Sources */,
+				C6375ED7D5CEB59F3C46388C /* ListPreset.swift in Sources */,
+				4DB685C47B104761764CA9DA /* ModePicker.swift in Sources */,
+				849BFF8D14E504EA63F50905 /* NumberModeControls.swift in Sources */,
+				B30C1E2436167B2E53C29059 /* PopoverView.swift in Sources */,
+				D0014520EE6D5BD88E82D2F4 /* RandomizerApp.swift in Sources */,
+				5215A291E6E37E7C4AE3F9FF /* RandomizerMode.swift in Sources */,
+				EBE74950FB8230468A5892EF /* RandomizerStore.swift in Sources */,
+				835F90E5AFEC3220E001559F /* ResultCard.swift in Sources */,
+				C31D9E23B0490D48424414FB /* SettingsView.swift in Sources */,
+				B50BA48C5D68E6E10D6F05D4 /* SharedConstants.swift in Sources */,
+				65B0174993A79BCAD1F857B5 /* WheelModeControls.swift in Sources */,
+				C3330D1D37D8F2161F97FD93 /* WheelView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C02A91D21AA15BC463636BB3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9D80D1419428E9D4348DC3A9 /* HistoryEntry.swift in Sources */,
+				561A81B093B362BEBF3BD7AB /* ListPreset.swift in Sources */,
+				B67022CD133AFFF17E06AA14 /* RandomizeIntent.swift in Sources */,
+				DE881D872DEC8DC7089E6FA7 /* RandomizerMode.swift in Sources */,
+				1E15FFE03BBA46F16075CB88 /* RandomizerStore.swift in Sources */,
+				23AB6250E58118E5E683F788 /* RandomizerWidget.swift in Sources */,
+				2BD5E16F744DAF38BA5E59E3 /* RandomizerWidgetBundle.swift in Sources */,
+				CE644EA16D53BE7AF1912154 /* SharedConstants.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DC1CC4D133AE7F8B7F9921E2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				40A19AAA4ADEACBD88CE5FCE /* RandomizerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B5FC5D76AA5D55F6DF1C7AD9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 05FE27A97B73C0CDC904C7C9 /* Randomizer */;
+			targetProxy = CA8F44CB1A6CA8FABB7C214D /* PBXContainerItemProxy */;
+		};
+		DCD8B48CF4FB4181788F01F8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3BBF056EBF05906DE0BDF358 /* RandomizerWidgetExtension */;
+			targetProxy = AF90F9B709E4163B340F8E85 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		45398D5C54D0E96E17C7B407 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = RandomizerWidget/RandomizerWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RandomizerWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.elliotreich.randomizer.widget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		6DE1DD72A6DFBDC751D46F65 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		76AEB34BAB68BCDFCA169760 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		7C7959F5775B79B9DE4668B1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Randomizer/Randomizer.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Randomizer/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LSUIElement = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.elliotreich.randomizer;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		A22A9DFF8C19E5F3A73F37BF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Randomizer/Randomizer.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Randomizer/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LSUIElement = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.elliotreich.randomizer;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		C2C1E4AFF0BA032D43FA594C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = RandomizerWidget/RandomizerWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RandomizerWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.elliotreich.randomizer.widget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		ED4C8EE0F90D8A35C2EADC1A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.elliotreich.randomizer.tests;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Randomizer.app/Contents/MacOS/Randomizer";
+			};
+			name = Debug;
+		};
+		FEE81CF7BF5D673A6EC4DF38 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.elliotreich.randomizer.tests;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Randomizer.app/Contents/MacOS/Randomizer";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4630C6925484FFBF1F086107 /* Build configuration list for PBXProject "Randomizer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6DE1DD72A6DFBDC751D46F65 /* Debug */,
+				76AEB34BAB68BCDFCA169760 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B3573BE5157E3177B1BBF8E5 /* Build configuration list for PBXNativeTarget "Randomizer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7C7959F5775B79B9DE4668B1 /* Debug */,
+				A22A9DFF8C19E5F3A73F37BF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D4F8FE7F0A2AED97116CAE98 /* Build configuration list for PBXNativeTarget "RandomizerWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C2C1E4AFF0BA032D43FA594C /* Debug */,
+				45398D5C54D0E96E17C7B407 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F55F7807D0706737728C4483 /* Build configuration list for PBXNativeTarget "RandomizerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ED4C8EE0F90D8A35C2EADC1A /* Debug */,
+				FEE81CF7BF5D673A6EC4DF38 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 308EE9E1362BB605E5EFD9B9 /* Project object */;
+}
