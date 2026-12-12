@@ -24,8 +24,9 @@ final class RandomizerCoreTests: XCTestCase {
 
     func testListPresetEquality() {
         let id = UUID()
-        let a = ListPreset(id: id, name: "A", items: ["1"], icon: "x")
-        let b = ListPreset(id: id, name: "A", items: ["1"], icon: "x")
+        let createdAt = Date(timeIntervalSince1970: 1_700_000_000)
+        let a = ListPreset(id: id, name: "A", items: ["1"], icon: "x", createdAt: createdAt)
+        let b = ListPreset(id: id, name: "A", items: ["1"], icon: "x", createdAt: createdAt)
         XCTAssertEqual(a, b)
     }
 
