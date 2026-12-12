@@ -344,18 +344,14 @@ final class RandomizerCoreTests: XCTestCase {
     }
 
     func testWheelUprightAngle() {
-        // Replicate the helper from WheelView
-        func upright(for angle: Double) -> Double {
-            let a = (angle + 90).truncatingRemainder(dividingBy: 360)
-            let norm = a < 0 ? a + 360 : a
-            return (norm > 90 && norm < 270) ? a + 180 : a
+        for (angle, expected) in [(-90.0, 0.0), (90, 0), (0, 90), (180, -90),
+                                  (-135, -45), (135, 45), (450, 0)] {
+            XCTAssertEqual(WheelView.uprightAngle(for: angle), expected, accuracy: 0.01)
         }
-        // Top (0) should stay 90, bottom (180) should flip to 0
-        XCTAssertEqual(upright(for: -90), 0, accuracy: 0.01)
-        XCTAssertEqual(upright(for: 90), 0, accuracy: 0.01) // 90+90=180 -> flipped to 0? Actually 180 -> norm 180 -> +180 = 360 -> 0
-        // Just ensure no crash and returns finite
-        for a in stride(from: -180.0, to: 360.0, by: 15.0) {
-            XCTAssertTrue(upright(for: a).isFinite)
+        for angle in stride(from: -720.0, through: 720.0, by: 15.0) {
+            let label = WheelView.uprightAngle(for: angle)
+            XCTAssertLessThanOrEqual(abs(label), 90)
+            XCTAssertEqual(label, WheelView.uprightAngle(for: angle + 360), accuracy: 0.01)
         }
     }
 

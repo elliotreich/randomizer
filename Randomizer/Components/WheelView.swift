@@ -78,7 +78,7 @@ struct WheelView: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)
                         .frame(width: labelWidth(for: size), alignment: .center)
-                        .rotationEffect(.degrees(uprightAngle(for: angle)))
+                        .rotationEffect(.degrees(Self.uprightAngle(for: angle)))
                         .position(x: x, y: y)
                         .opacity(count > 12 ? (labelFontSize < 7 ? 0 : 1) : 1)
                 }
@@ -158,11 +158,15 @@ struct WheelView: View {
         default: return 7
         }
     }
-    private func uprightAngle(for angle: Double) -> Double {
-        let a = (angle + 90).truncatingRemainder(dividingBy: 360)
-        let norm = a < 0 ? a + 360 : a
-        return (norm > 90 && norm < 270) ? a + 180 : a
+    // Opposite tangents share the same readable text orientation.
+    nonisolated static func uprightAngle(for angle: Double) -> Double {
+        let tangent = (angle + 90).truncatingRemainder(dividingBy: 360)
+        let normalized = tangent < 0 ? tangent + 360 : tangent
+        if normalized <= 90 { return normalized }
+        if normalized < 270 { return normalized - 180 }
+        return normalized - 360
     }
+
     private func labelWidth(for size: CGFloat) -> CGFloat {
         let circumference = .pi * size
         let arc = circumference / CGFloat(count)
