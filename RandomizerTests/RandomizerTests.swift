@@ -24,8 +24,9 @@ final class RandomizerCoreTests: XCTestCase {
 
     func testListPresetEquality() {
         let id = UUID()
-        let a = ListPreset(id: id, name: "A", items: ["1"], icon: "x")
-        let b = ListPreset(id: id, name: "A", items: ["1"], icon: "x")
+        let createdAt = Date(timeIntervalSince1970: 1_700_000_000)
+        let a = ListPreset(id: id, name: "A", items: ["1"], icon: "x", createdAt: createdAt)
+        let b = ListPreset(id: id, name: "A", items: ["1"], icon: "x", createdAt: createdAt)
         XCTAssertEqual(a, b)
     }
 
@@ -146,6 +147,7 @@ final class RandomizerCoreTests: XCTestCase {
 
     // MARK: - RandomizerStore.computeResult - Lists / Wheel
 
+    @MainActor
     func testComputeLists_PickInList() {
         let list = ListPreset(name: "L", items: ["a","b","c"], icon: "x")
         for _ in 0..<20 {
@@ -155,23 +157,27 @@ final class RandomizerCoreTests: XCTestCase {
         }
     }
 
+    @MainActor
     func testComputeWheel_SameAsLists() {
         let list = ListPreset(name: "L", items: ["a","b"], icon: "x")
         let r1 = RandomizerStore.computeResult(for: .wheel, lists: [list], selectedID: list.id, numberConfig: NumberConfig(), diceConfig: DiceConfig())
         XCTAssertTrue(["a","b"].contains(r1.headline))
     }
 
+    @MainActor
     func testComputeLists_EmptyList() {
         let list = ListPreset(name: "Empty", items: [" ", ""], icon: "x")
         let r = RandomizerStore.computeResult(for: .lists, lists: [list], selectedID: list.id, numberConfig: NumberConfig(), diceConfig: DiceConfig())
         XCTAssertEqual(r.headline, "Empty list")
     }
 
+    @MainActor
     func testComputeLists_NoList() {
         let r = RandomizerStore.computeResult(for: .lists, lists: [], selectedID: nil, numberConfig: NumberConfig(), diceConfig: DiceConfig())
         XCTAssertEqual(r.headline, "No list")
     }
 
+    @MainActor
     func testComputeLists_Trim() {
         let list = ListPreset(name: "T", items: ["  a  ", "b "], icon: "x")
         let r = RandomizerStore.computeResult(for: .lists, lists: [list], selectedID: list.id, numberConfig: NumberConfig(), diceConfig: DiceConfig())
@@ -180,6 +186,7 @@ final class RandomizerCoreTests: XCTestCase {
 
     // MARK: - Numbers
 
+    @MainActor
     func testComputeNumbers_SingleInRange() {
         let c = NumberConfig(min: 1, max: 1, count: 1, allowDuplicates: true, sorted: false)
         let r = RandomizerStore.computeResult(for: .numbers, lists: [], selectedID: nil, numberConfig: c, diceConfig: DiceConfig())
@@ -187,6 +194,7 @@ final class RandomizerCoreTests: XCTestCase {
         XCTAssertEqual(r.subline, "1 – 1")
     }
 
+    @MainActor
     func testComputeNumbers_AllowDuplicates() {
         let c = NumberConfig(min: 1, max: 2, count: 10, allowDuplicates: true, sorted: false)
         let r = RandomizerStore.computeResult(for: .numbers, lists: [], selectedID: nil, numberConfig: c, diceConfig: DiceConfig())
@@ -195,6 +203,7 @@ final class RandomizerCoreTests: XCTestCase {
         XCTAssertTrue(nums.allSatisfy { (1...2).contains($0) })
     }
 
+    @MainActor
     func testComputeNumbers_Unique() {
         let c = NumberConfig(min: 1, max: 5, count: 5, allowDuplicates: false, sorted: false)
         let r = RandomizerStore.computeResult(for: .numbers, lists: [], selectedID: nil, numberConfig: c, diceConfig: DiceConfig())
@@ -202,6 +211,7 @@ final class RandomizerCoreTests: XCTestCase {
         XCTAssertEqual(Set(nums).count, 5)
     }
 
+    @MainActor
     func testComputeNumbers_Unique_ExceedsRange_ShufflesAll() {
         let c = NumberConfig(min: 1, max: 3, count: 10, allowDuplicates: false, sorted: false)
         let r = RandomizerStore.computeResult(for: .numbers, lists: [], selectedID: nil, numberConfig: c, diceConfig: DiceConfig())
@@ -209,6 +219,7 @@ final class RandomizerCoreTests: XCTestCase {
         XCTAssertEqual(Set(nums), Set([1,2,3]))
     }
 
+    @MainActor
     func testComputeNumbers_Sorted() {
         let c = NumberConfig(min: 10, max: 20, count: 5, allowDuplicates: true, sorted: true)
         let r = RandomizerStore.computeResult(for: .numbers, lists: [], selectedID: nil, numberConfig: c, diceConfig: DiceConfig())
@@ -217,6 +228,7 @@ final class RandomizerCoreTests: XCTestCase {
         XCTAssertTrue(r.subline.contains("sorted"))
     }
 
+    @MainActor
     func testComputeNumbers_SwappedMinMax() {
         let c = NumberConfig(min: 10, max: 1, count: 1, allowDuplicates: true, sorted: false)
         let r = RandomizerStore.computeResult(for: .numbers, lists: [], selectedID: nil, numberConfig: c, diceConfig: DiceConfig())
@@ -224,6 +236,7 @@ final class RandomizerCoreTests: XCTestCase {
         XCTAssertTrue((1...10).contains(n))
     }
 
+    @MainActor
     func testComputeNumbers_SublineFormat() {
         let c1 = NumberConfig(min: 1, max: 100, count: 1, allowDuplicates: true, sorted: false)
         XCTAssertEqual(RandomizerStore.computeResult(for: .numbers, lists: [], selectedID: nil, numberConfig: c1, diceConfig: DiceConfig()).subline, "1 – 100")
@@ -233,6 +246,7 @@ final class RandomizerCoreTests: XCTestCase {
 
     // MARK: - Dice
 
+    @MainActor
     func testComputeDice_Single() {
         let c = DiceConfig(sides: 6, count: 1, modifier: 0)
         let r = RandomizerStore.computeResult(for: .dice, lists: [], selectedID: nil, numberConfig: NumberConfig(), diceConfig: c)
@@ -241,6 +255,7 @@ final class RandomizerCoreTests: XCTestCase {
         XCTAssertTrue(r.subline.contains("1d6"))
     }
 
+    @MainActor
     func testComputeDice_MultiWithModifier() {
         let c = DiceConfig(sides: 6, count: 3, modifier: 2)
         let r = RandomizerStore.computeResult(for: .dice, lists: [], selectedID: nil, numberConfig: NumberConfig(), diceConfig: c)
@@ -251,6 +266,7 @@ final class RandomizerCoreTests: XCTestCase {
         XCTAssertTrue(r.subline.contains("3d6+2"))
     }
 
+    @MainActor
     func testComputeDice_NegativeModifier() {
         let c = DiceConfig(sides: 6, count: 2, modifier: -1)
         let r = RandomizerStore.computeResult(for: .dice, lists: [], selectedID: nil, numberConfig: NumberConfig(), diceConfig: c)
@@ -258,6 +274,7 @@ final class RandomizerCoreTests: XCTestCase {
         XCTAssertTrue(r.subline.contains("2d6-1"))
     }
 
+    @MainActor
     func testComputeDice_D100() {
         let c = DiceConfig(sides: 100, count: 1, modifier: 0)
         let r = RandomizerStore.computeResult(for: .dice, lists: [], selectedID: nil, numberConfig: NumberConfig(), diceConfig: c)
@@ -266,6 +283,7 @@ final class RandomizerCoreTests: XCTestCase {
         XCTAssertTrue(r.subline.contains("d100"))
     }
 
+    @MainActor
     func testComputeDice_InvalidSidesFallback() {
         let c = DiceConfig(sides: 7, count: 1, modifier: 0).normalized
         XCTAssertEqual(c.sides, 6)
@@ -273,6 +291,7 @@ final class RandomizerCoreTests: XCTestCase {
 
     // MARK: - Coin
 
+    @MainActor
     func testComputeCoin_50_50() {
         for _ in 0..<20 {
             let r = RandomizerStore.computeResult(for: .coin, lists: [], selectedID: nil, numberConfig: NumberConfig(), diceConfig: DiceConfig())
@@ -283,18 +302,21 @@ final class RandomizerCoreTests: XCTestCase {
 
     // MARK: - Scratch
 
+    @MainActor
     func testScratch_Lists() {
         let list = ListPreset(name: "L", items: ["a","b"], icon: "x")
         let s = RandomizerStore.scratchValue(for: .lists, lists: [list], selectedID: list.id, numberConfig: NumberConfig(), diceConfig: DiceConfig())
         XCTAssertTrue(["a","b"].contains(s))
     }
 
+    @MainActor
     func testScratch_NumbersInRange() {
         let c = NumberConfig(min: 5, max: 5, count: 1, allowDuplicates: true, sorted: false)
         let s = RandomizerStore.scratchValue(for: .numbers, lists: [], selectedID: nil, numberConfig: c, diceConfig: DiceConfig())
         XCTAssertEqual(s, "5")
     }
 
+    @MainActor
     func testScratch_DiceInRange() {
         let c = DiceConfig(sides: 6, count: 1, modifier: 0)
         let s = RandomizerStore.scratchValue(for: .dice, lists: [], selectedID: nil, numberConfig: NumberConfig(), diceConfig: c)
@@ -303,20 +325,14 @@ final class RandomizerCoreTests: XCTestCase {
 
     // MARK: - History
 
+    @MainActor
     func testHistoryCapped() {
         let store = RandomizerStore()
-        // Need to run on MainActor; we are already on main? Use expectation
-        let exp = expectation(description: "history")
-        Task { @MainActor in
-            let s = RandomizerStore()
-            for i in 0..<60 {
-                s.addToHistory(HistoryEntry(mode: .lists, title: "\(i)", detail: "d", result: "\(i)"))
-            }
-            XCTAssertEqual(s.history.count, 50)
-            XCTAssertEqual(s.history.first?.title, "59")
-            exp.fulfill()
+        for i in 0..<60 {
+            store.addToHistory(HistoryEntry(mode: .lists, title: "\(i)", detail: "d", result: "\(i)"))
         }
-        wait(for: [exp], timeout: 2)
+        XCTAssertEqual(store.history.count, 50)
+        XCTAssertEqual(store.history.first?.title, "59")
     }
 
     // MARK: - Wheel Math
@@ -329,18 +345,14 @@ final class RandomizerCoreTests: XCTestCase {
     }
 
     func testWheelUprightAngle() {
-        // Replicate the helper from WheelView
-        func upright(for angle: Double) -> Double {
-            let a = (angle + 90).truncatingRemainder(dividingBy: 360)
-            let norm = a < 0 ? a + 360 : a
-            return (norm > 90 && norm < 270) ? a + 180 : a
+        for (angle, expected) in [(-90.0, 0.0), (90, 0), (0, 90), (180, -90),
+                                  (-135, -45), (135, 45), (450, 0)] {
+            XCTAssertEqual(WheelView.uprightAngle(for: angle), expected, accuracy: 0.01)
         }
-        // Top (0) should stay 90, bottom (180) should flip to 0
-        XCTAssertEqual(upright(for: -90), 0, accuracy: 0.01)
-        XCTAssertEqual(upright(for: 90), 0, accuracy: 0.01) // 90+90=180 -> flipped to 0? Actually 180 -> norm 180 -> +180 = 360 -> 0
-        // Just ensure no crash and returns finite
-        for a in stride(from: -180.0, to: 360.0, by: 15.0) {
-            XCTAssertTrue(upright(for: a).isFinite)
+        for angle in stride(from: -720.0, through: 720.0, by: 15.0) {
+            let label = WheelView.uprightAngle(for: angle)
+            XCTAssertLessThanOrEqual(abs(label), 90)
+            XCTAssertEqual(label, WheelView.uprightAngle(for: angle + 360), accuracy: 0.01)
         }
     }
 

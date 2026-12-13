@@ -148,7 +148,6 @@ struct FlowLayout: Layout {
         return CGSize(width: width, height: height)
     }
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        let width = bounds.width
         var x = bounds.minX
         var y = bounds.minY
         var rowHeight: CGFloat = 0
